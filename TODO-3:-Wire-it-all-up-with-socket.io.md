@@ -30,4 +30,22 @@ http.listen(port, function () {
 });
 ```
 
-*
+Legg til socket.io i html pluss client.js
+
+Skriv console.log når connected
+
+I client.js
+```javascript
+
+var io = io();
+
+io.on('connect', function() {
+	console.log('Connected to server');
+});
+```
+
+npm install socket.io-client
+Legg til socket io i logger
+Legg til kode for connect
+
+Kjør opp server, client og logger og se at alt logger til konsoll.
