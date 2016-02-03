@@ -15,7 +15,9 @@ sende ny event til client.js med beskjed om å vise dataene
 
 Legg til event handler i client.js ok consol.log data.
 
+I server, legg til emit on connect for å hente history hver gang en ny klient kobler seg på
 
+Legge til en handler i loggeren som sender tilbake historien
 
 
 
