@@ -1,5 +1,4 @@
-## In this part of the tutorial we'll make a simple web-page, displaying a short text, and build a node.js server for serving this page.
-
+_In this part of the tutorial we'll make a simple web-page, displaying a short text, and build a node.js server for serving this page._
 
 ### Hello HTML
 
@@ -28,7 +27,6 @@ Building a static web server in node.js
 ---------------------------------------
 
 We need a program that accepts a request from the browser, or other programs, and returns our index.html page, or other information we want to serve to the client.
-
 
 ### npm and Express
 
@@ -64,7 +62,6 @@ The option `--save` is used to tell npm that we want to save this to `package.js
 },
 ```
 
-
 ### A static web server
 
 With Express installed, we can move on to making the server program. Create a file called `server.js` in the root project directory `/d3-speedtest-tutorial`. Open the file, add the following code and save the file.
@@ -92,11 +89,9 @@ We can try our new server by running the following command, and opening a browse
 Server running on http://localhost:3000/
 ```
 
-
 ### Adding a start command to package.json
 
 We can use npm to keep track of the command needed to start our server. This is a usful convention, as it allows us and other people to start the server by just running the command `npm start`. To do this, open `package.json` and add `"start": "node server.js",` to the scripts-section.
-
 
 ```
 ...
