@@ -5,7 +5,7 @@ In this part of the tutorial we'll make a simple web-page, displaying a short te
 
 Navigate to the `/client` directory, and make a new file called index.html. Open the file in your favourite text editor, add the following text, and save.
 
-```
+```html
 <!DOCTYPE html>
 <html>
 <head>
