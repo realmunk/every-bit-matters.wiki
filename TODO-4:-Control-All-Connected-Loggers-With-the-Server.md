@@ -1,3 +1,24 @@
+4 - events from server and logger and client
+
+Event source server
+io.emit('speedtest:run')
+
+Event handler i loggeren, kopier inne speedtest-kode
+
+Kjør og se at det funker
+
+
+emit event fra logger med history
+
+Legge til event handler i serveren for history
+sende ny event til client.js med beskjed om å vise dataene
+
+Legg til event handler i client.js ok consol.log data.
+
+
+
+
+
 Starting point:
 > $ git checkout ass_3
 
