@@ -1,6 +1,3 @@
-An overview of the tutorial
-===========================
-
 _Envisioned as 1 + 4 parts, each lasting about 30 minutes_
 
 [Introduction](/intro)
