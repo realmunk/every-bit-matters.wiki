@@ -18,7 +18,7 @@ Navigate to the `/client` directory, and make a new file called index.html. Open
 
 Open the file in your favourite web-browser. This is usually done by right-clicking the file and using an option like "Open with", or directly from the browser, through an option like File -> Open File. When the file is opened you should see something like this:
 
-![client server](/img/hello_html.png)
+![client server](https://googledrive.com/host/0B6N3U2DJsJdJNTNDNTRyLVVPNVE/hello_html.png)
 
 Opening files in the browser directly from a directory might be ok for development pupouses, but for serving files on the internet and accessing shared resources like a database it's not a good solution. In order to do that we want a web server.
 
