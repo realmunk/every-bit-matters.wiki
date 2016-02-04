@@ -3,6 +3,8 @@ _In this part of the turorial we'll make a speedtest logger program. The logger 
 
 ***
 
+### Setup
+
 Navigate to the 'every-bit-matters' folder. Type:
 
 ```bash
