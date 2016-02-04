@@ -5,13 +5,15 @@ _In this part of the tutorial we'll make a simple web-page, displaying a short t
 Navigate to the `/client` directory, and open index.html in your favourite text editor. Add the following text, and save.
 
 ```html
-<!DOCTYPE html>
+<!DOCTYPE HTML>
 <html>
 <head>
-  <title>Speedtest history</title>
+    <title>Every Bit Matters</title>
+    <link href="css/client.css" rel="stylesheet">
+    <script src="client.js"></script>
 </head>
 <body>
-  <h1>Hello HTML!</h1>
+    <h1>Your Own VIPWA (Very Important Personal Web Application)</h1>
 </body>
 </html>
 ```
@@ -67,9 +69,9 @@ The option `--save` is used to tell npm that we want to save this to `package.js
 With Express installed, we can move on to making the server program. Open the `server.js` file in the root project directory `/every-bit-matters`. Add the following code and save the file.
 
 ```javascript
-var express = require('express'),
-    app = express(),
-    port = 3000;
+var express = require('express');
+var app = express();
+var port = 3000;
 
 app.use(express.static('client'));
 
@@ -96,8 +98,7 @@ We can use npm to keep track of the command needed to start our server. This is 
 ```
 ...
 "scripts": {
-    "start": "node server.js",
-    "tutorial": "node tutorial/tutorial.js"
+    "start": "node server.js"
 },
 ...
 ```
