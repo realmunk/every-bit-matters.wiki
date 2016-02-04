@@ -1,3 +1,5 @@
+4: Control the logger from the server - TODO
+
 4 - events from server and logger and client
 
 Event source server
