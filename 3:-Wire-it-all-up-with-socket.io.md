@@ -1,5 +1,9 @@
 _In this assignment we'll connect the client, server and logger together using socket.io._
 
+***
+
+### Setup
+
 Navigate to the 'every-bit-matters' folder. Type:
 
 ```bash
@@ -10,8 +14,7 @@ Navigate to the 'every-bit-matters' folder. Type:
 
 Nice. You have now checked out the code required to start. Let's begin.
 
-Installing socket.io and configure it on the server
----------------------------------------------------
+### Installing socket.io and configure it on the server
 
 Socket-io is a library used for socket-communication. A socket is different from a regular GET or POST, since it allows both the client to communicate with the server and the server to communicate with the client.
 
