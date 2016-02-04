@@ -13,7 +13,7 @@ Navigate to the `/client` directory, and open index.html in your favourite text 
     <script src="client.js"></script>
 </head>
 <body>
-    <h1>Your Own VIPWA (Very Important Personal Web Application)</h1>
+    <h1>Speed Test Logger</h1>
 </body>
 </html>
 ```
