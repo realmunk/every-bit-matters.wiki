@@ -23,8 +23,6 @@ Now that we know that the logger program is up and running, let's install the sp
 
 ```
 > npm install speedtest-net --save
-express@4.13.4 node_modules/express
-...
 ```
 
 Then clear out the logger.js file, and start by requireing the speedtest-net package, and start a new test.

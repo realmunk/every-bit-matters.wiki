@@ -1,16 +1,58 @@
-![architecture](/img/ark_all.png)
+_In this assignment we'll connect the client, server and logger together using socket.io._
 
-Wire logger, server and client with socket.io. Display results with console.log.
 
-Topics introduced:
+Installing socket.io and configure it on the server
+---------------------------------------------------
 
-* socket.io
-* basic security
+Socket-io is a library used for socket-communication. A socket is different from a regular GET or POST, since it allows both the client to communicate with the server and the server to communicate with the client.
 
-Steps:
+### Installing socket.io
 
-* Server legg til io og http
-* Skriv connect med console.log
+First we have to install both socket.io, and socket.io-client.
+
+```
+> npm install socket.io --save
+```
+
+```
+> npm install socket.io-client --save
+```
+
+### Setting up socket.io on the server
+
+To enable the server to use socket.io, we have to update our express server to expose the http-interface. We have to do this since socket.io is designed to work against this interface. In our previous examples, all this was handeled "under the hood", and a full explanation of how this works in detail is beond the scope of this workshop, but have a look at the [socket.io docs](http://socket.io/docs/) if you're interested in learning more about this.
+
+We start by requiring http from node, and wire it to our express server. Then we require socket.io, and pass it the reference to http.
+
+```javascript
+var express = require('express');
+var app = express();
+var http = require('http').Server(app);
+var io = require('socket.io')(http);
+...
+```
+
+We also have to use `http.listen()`, instead of `app.listen()`.
+
+```javascript
+http.listen(...);
+```
+
+Finally we add a connection-handler to the `connect` event. The `connect` event is fired when a client connects to our server, and we add a callback function that prints a message to the console when this happens.
+
+```javascript
+...
+var port = process.env.PORT || 3000;
+
+io.on('connect', function (socket) {
+    console.log('Looksies! We got ourselves a user!');
+});
+
+app.use('/', express.static('client'));
+...
+```
+
+Our updated server should look somethin like this:
 
 ```javascript
 var express = require('express');
@@ -20,32 +62,137 @@ var io = require('socket.io')(http);
 var port = process.env.PORT || 3000;
 
 io.on('connect', function (socket) {
-    console.log('a user connected..');
+    console.log('Looksies! We got ourselves a user!');
 });
 
-app.use(express.static('client'));
+app.use('/', express.static('client'));
 
 http.listen(port, function () {
     console.log('Server running on http://localhost:' + port + '/');
 });
 ```
 
-Legg til socket.io i html pluss client.js
 
-Skriv console.log når connected
+Connection the client and the logger to the server
+--------------------------------------------------
 
-I client.js
+With the server updated, we can start to connect the client and the logger. In the eyes of socket.io, both the client and the logger is a client-application, and will contain similare code.
+
+### Connecting the client
+
+We'll start by updating the client. Open `client.js`, and update the content with the following:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Every Bit Matters</title>
+    <link href="css/client.css" rel="stylesheet">
+    <script src="socket.io/socket.io.js"></script>
+</head>
+<body>
+    <h1>Your Own VIPWA (Very Important Personal Web Application)</h1>
+    <script src="client.js"></script>
+</body>
+</html>
+```
+
+This will include the socket.io web-client, and our own `client.js` script, that will contain the socket connection code.
+
+`client.js` is included at the bottom of the file, since we might want to access parts of the HTML-document in our script later. (foreshadowing!)
+
+Then we'll add the following connection code to `client.js`.
+
 ```javascript
+var socket = io();
 
-var io = io();
-
-io.on('connect', function() {
-	console.log('Connected to server');
+socket.on('connect', function (data) {
+   console.log("I am connected");
 });
 ```
 
-npm install socket.io-client
-Legg til socket io i logger
-Legg til kode for connect
+This time we can create a new socket directly, no fancy configuration with express needed, and as with the server we add a connection-handler, that prints a message to the console when a connection has been established.
 
-Kjør opp server, client og logger og se at alt logger til konsoll.
+### Connecting the logger
+
+The only thing we have left now, is to connect the logger. This i s done almost exactly the same way as for the client.
+
+```javascript
+...
+var history = JSON.parse(fileSystem.readFileSync(fileName));
+var io = require('socket.io-client')('http://localhost:3000/');
+
+io.on('connect', function () {
+    console.log('Logger is connected');
+});
+
+console.log('Starting speedtest...');
+...
+```
+
+The only difference is that this time we have to spesify the server URL. The reason for this, is that when running on the client, socket.io could determine that the it should connect to the same server as the server that server `client.js`.
+
+The updated `logger.js` should look something like this:
+
+```javascript
+var speedtest = require('speedtest-net');
+var fileSystem = require('fs');
+var test = speedtest();
+var fileName = __dirname + '/history.json';
+var history = JSON.parse(fileSystem.readFileSync(fileName));
+var io = require('socket.io-client')('http://localhost:3000/');
+
+io.on('connect', function () {
+    console.log('Logger is connected');
+});
+
+console.log('Starting speedtest...');
+
+test.on('data', function (data) {
+    var result = {
+        download: data.speeds.download,
+        upload: data.speeds.upload,
+        ping: data.server.ping,
+        date: Date.now()
+    };
+
+    history.push(result);
+
+    var jsonResult = JSON.stringify(history);
+    fileSystem.writeFile(fileName, jsonResult, function (err) {
+        if (err) {
+            console.log('Something went wrong: ' + err);
+        } else {
+            console.log('Speedtest finished');
+        }
+    });
+});
+
+test.on('error', function (err) {
+    console.error(err);
+});
+```
+
+### Tying it all out
+
+To try the connection out, we have to start both the server and the logger, and open our web-page at [http://localhost:3000/](http://localhost:3000/). So open two terminals and have the browser ready.
+
+In one terminal run:
+
+```
+npm start
+
+> every-bit-matters@1.0.0 start /home/teodoran/depot/every-bit-matters
+> node server.js
+
+Server running on http://localhost:3000/
+```
+
+And in the other terminal run:
+
+```
+> node logger/logger.js
+Starting speedtest...
+```
+
+And finally open the web-page in the browser. Verify that our messages is printed in all terminals, and the console in the browser.
