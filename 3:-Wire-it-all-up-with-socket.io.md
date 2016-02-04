@@ -1,5 +1,14 @@
 _In this assignment we'll connect the client, server and logger together using socket.io._
 
+Navigate to the 'every-bit-matters' folder. Type:
+
+```bash
+
+    $ git checkout -f ass_3 
+
+```
+
+Nice. You have now checked out the code required to start. Let's begin.
 
 Installing socket.io and configure it on the server
 ---------------------------------------------------
