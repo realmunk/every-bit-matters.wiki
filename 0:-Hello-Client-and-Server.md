@@ -1,8 +1,18 @@
-_In this part of the tutorial we'll make a simple web-page, displaying a short text, and build a node.js server for serving this page._
+Welcome,
+
+_Lets begin with making a web page **(HTML, CSS, perhaps some JS)** where we display a short text, and build a simple server with **node.js** so that it can be served._
+
+You are ready to begin if you have installed the [necessary software](https://github.com/krsjan/every-bit-matters/), forked, and cloned the repo.
+
+Lets start.
+
+***
 
 ### Hello HTML
 
-Navigate to the `/client` directory, and open index.html in your favourite text editor. Add the following text, and save.
+Open the `/client` directory, and locate **index.html**. Open it in your favourite text editor.
+
+We provide the following **boilerplate**. Copy and paste it into **index.html**:
 
 ```html
 <!DOCTYPE HTML>
@@ -18,21 +28,28 @@ Navigate to the `/client` directory, and open index.html in your favourite text 
 </html>
 ```
 
-Open the file in your favourite web-browser. This is usually done by right-clicking the file and using an option like "Open with", or directly from the browser, through an option like File -> Open File. When the file is opened you should see something like this:
+Don't worry, we'll go at it in more detail later.
+
+Now you can open the file in your favourite web-browser. This can be done by right-clicking the file, selecting the option "Open with", or you can do it directly from the browser: File -> Open File. 
+
+When the file is opened you should see something like this:
 
 ![client server](https://googledrive.com/host/0B6N3U2DJsJdJNTNDNTRyLVVPNVE/hello_html.png)
 
-Opening files in the browser directly from a directory might be ok for development pupouses, but for serving files on the internet and accessing shared resources like a database it's not a good solution. In order to do that we want a web server.
+Opening files in the browser directly from a directory are ok in certain situations. But for serving files on the internet and accessing shared resources, it is not a good solution. 
 
+In order to successfully do that, we need a web server.
 
 Building a static web server in node.js
 ---------------------------------------
 
-We need a program that accepts a request from the browser, or other programs, and returns our index.html page, or other information we want to serve to the client.
+We need a program that can accept a request from a browser, or any other program, and return a HTML page, or any other information we would like to serve to the client.
 
 ### npm and Express
 
-Wanting to building a server is quite common, so a lot of different frameworks for different languagues exist. In this tutorial we'll use [Express](http://expressjs.com/). It is common practice to use [npm](https://www.npmjs.com/) (node package manager) to handle installation of frameworks and libraries for node. npm is used from the command line, so open a new terminal and run the command `npm`.
+Building a server is quite common, so a lot of different frameworks for different languages exist. In this tutorial we'll use [Express](http://expressjs.com/). 
+
+When using node.js, it is common practice to use [npm](https://www.npmjs.com/) - the node package manager, to handle the installation of frameworks and libraries. You can use **npm** from the command line. Open a new terminal and run the command `npm`.
 
 ```
 > npm
@@ -44,7 +61,9 @@ where <command> is one of:
 
 ```
 
-npm has a lot of commands, but the most common are `init`, `install`, `uninstall` and `start`. npm stores information about what packages has been installed, and other information about the node project in a file called `package.json`, and you have to run npm-commands in the same directory as the `package.json` file. This is typically located in the root directory of the node project. The command `npm init` can be used to create a new `package.json` file when starting a new project.
+npm has a lot of commands, but the most common are `init`, `install`, `uninstall` and `start`. npm stores information about what packages that have been installed, and other information about the node project in a file called `package.json`. 
+
+For you to run npm-commands in the same directory as the `package.json` file. This is typically located in the root directory of the node project. The command `npm init` can be used to create a new `package.json` file when starting a new project.
 
 We have already created a `package.json` file for this project, but let's use `npm install` to install Express. Navigate to the `/every-bit-matters` directory, and execute the following command.
 
@@ -54,7 +73,7 @@ express@4.13.4 node_modules/express
 ...
 ```
 
-The option `--save` is used to tell npm that we want to save this to `package.json`. Open `package.json` and look for the "dependencies" section. We now have a line telling us that this project uses Express. In addition it gives us a default version number for Express. The actual code for Express is stored in the `node_modules` directory. If we want to install all dependecies for a given project on a new computer, we can use just `npm install`, and npm will install all dependencies declared in `package.json`. Because of this, the contents of the `node_modules` directory is very rarely checked into source control.
+The option `--save` is used to tell npm that we want to save this to `package.json`. Open `package.json` and look for the "dependencies" section. We now have a line telling us that this project uses Express. In addition it gives us a default version number for Express. The actual code for Express is stored in the `node_modules` directory. If we want to install all dependencies for a given project on a new computer, we can use just `npm install`, and npm will install all dependencies declared in `package.json`. Because of this, the contents of the `node_modules` directory is very rarely checked into source control.
 
 ```
 "dependencies": {
@@ -66,7 +85,7 @@ The option `--save` is used to tell npm that we want to save this to `package.js
 
 ### A static web server
 
-With Express installed, we can move on to making the server program. Open the `server.js` file in the root project directory `/every-bit-matters`. Add the following code and save the file.
+With Express installed, we can move on to program how our web server should work. Open the `server.js` file in the root project directory of `/every-bit-matters`. Add the following code and save the file.
 
 ```javascript
 var express = require('express');
@@ -93,7 +112,7 @@ Server running on http://localhost:3000/
 
 ### Adding a start command to package.json
 
-We can use npm to keep track of the command needed to start our server. This is a usful convention, as it allows us and other people to start the server by just running the command `npm start`. To do this, open `package.json` and add `"start": "node server.js",` to the scripts-section.
+We can use npm to keep track of the command needed to start our server. This is a useful convention, as it allows us and other people to start the server by just running the command `npm start`. To do this, open `package.json` and add `"start": "node server.js",` to the scripts-section.
 
 ```
 ...
