@@ -1,3 +1,5 @@
+### Setup
+
 Navigate to the 'every-bit-matters' folder. Type:
 
 ```bash
