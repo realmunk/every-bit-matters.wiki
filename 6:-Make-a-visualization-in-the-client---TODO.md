@@ -1,5 +1,3 @@
-![client server](/img/ark_client_server.png)
-
 Improve on the client with D3 and hosting on heroku.
 
 Topics introduced:
