@@ -1,5 +1,10 @@
 _In this assignment we'll use our socket-connection to tell the logger to run speedtests at regular intervals, and sendt the results back to the server, who'll pass it along to the client. In addition the server will ask the logger for the speedtest history when a new client connects, and pass this history along to the client. the image under illustrates how the client, server and logger events will be sent between the applications_
 
+![client server](https://googledrive.com/host/0B6N3U2DJsJdJNTNDNTRyLVVPNVE/events.png)
+
+
+### Setup
+
 Navigate to the 'every-bit-matters' folder. Type:
 
 ```bash
@@ -9,8 +14,6 @@ Navigate to the 'every-bit-matters' folder. Type:
 ```
 
 Nice. You have now checked out the code required to start. Let's begin.
-
-![client server](https://googledrive.com/host/0B6N3U2DJsJdJNTNDNTRyLVVPNVE/events.png)
 
 ### Making the server run speedtests at regular intervals
 
