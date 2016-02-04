@@ -1,3 +1,7 @@
+TODO: Write about deploying to Heroku.
+
+***
+
 ### Setup
 
 Navigate to the 'every-bit-matters' folder. Type:
