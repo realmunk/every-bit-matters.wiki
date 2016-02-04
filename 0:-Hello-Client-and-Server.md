@@ -4,9 +4,19 @@ _Lets begin with making a web page **(HTML, CSS, perhaps some JS)** where we dis
 
 You are ready to begin if you have installed the [necessary software](https://github.com/krsjan/every-bit-matters/), forked, and cloned the repo.
 
-Lets start.
-
 ***
+
+### Setup
+
+Navigate to the 'every-bit-matters' folder. Type:
+
+```bash
+
+    $ git checkout -f ass_0 
+
+```
+
+Nice. You have now checked out the code required to start. Let's begin.
 
 ### Hello HTML
 
@@ -52,7 +62,7 @@ Building a server is quite common, so a lot of different frameworks for differen
 When using node.js, it is common practice to use [npm](https://www.npmjs.com/) - the node package manager, to handle the installation of frameworks and libraries. You can use **npm** from the command line. Open a new terminal and run the command `npm`.
 
 ```
-> npm
+$ npm
 
 Usage: npm <command>
 
@@ -68,7 +78,7 @@ For you to run npm-commands in the same directory as the `package.json` file. Th
 We have already created a `package.json` file for this project, but let's use `npm install` to install Express. Navigate to the `/every-bit-matters` directory, and execute the following command.
 
 ```
-> npm install express --save
+$ npm install express --save
 express@4.13.4 node_modules/express
 ...
 ```
