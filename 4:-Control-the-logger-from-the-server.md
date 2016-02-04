@@ -185,6 +185,8 @@ socket.on('logger:history', function () {
 socket.on('logger:run', function () {
     console.log('Starting speedtest...');
 
+    var test = speedtest();
+
     test.on('data', function (data) {
         var result = {
             download: data.speeds.download,
