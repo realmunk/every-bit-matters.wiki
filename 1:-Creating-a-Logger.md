@@ -1,20 +1,17 @@
-In this part of the turorial we'll make a speedtest logger program. The logger should be able to run a speedtest using the [speedtest-net package](https://github.com/ddsol/speedtest.net).
-
-The speedtest-net package is already declared in the package.json, and was installed when we ran the command `npm install` earlier, so we can start to use directly.
-
+_In this part of the turorial we'll make a speedtest logger program. The logger should be able to run a speedtest using the [speedtest-net package](https://github.com/ddsol/speedtest.net).
 
 ### A simple Hello Logger program
 
-Make a new file under the `/logger` directory called `logger.js`. Open the file in your favourite editor and enter and save the following:
+Move to the `/logger` directory and find `logger.js`. Open the file in your favourite editor and enter and save the following:
 
-```
+```javascript
 console.log('Hello Logger!');
 ```
 
-Navigate to the `/logger` directory and test your program with the command:
+Test your program with the command (if you're using windows, you might need to change `/` to `\`):
 
 ```
-> node logger.js
+> node logger/logger.js
 Hello Logger!
 ```
 
@@ -22,7 +19,15 @@ Hello Logger!
 Testing Speed
 -------------
 
-Now that we know that the logger program is up and running, let's clear out the logger.js file, and start by requireing the speedtest-net package, and start a new test.
+Now that we know that the logger program is up and running, let's install the speedtest-net package by using `npm install` in the `/every-bit-matters` directory.
+
+```
+> npm install speedtest-net --save
+express@4.13.4 node_modules/express
+...
+```
+
+Then clear out the logger.js file, and start by requireing the speedtest-net package, and start a new test.
 
 ```
 var speedtest = require('speedtest-net');
@@ -43,7 +48,6 @@ test.on('error', function (err) {
 console.log('This is printed first!');
 ```
 
-
 ### A bit about anonymous function
 
 The `.on(...)` method takes two parameters, the name of the event we want to "hook on" to, and an anonymous function (a function without a name), specifying what should happen when the event is fired. We can do this, since JavaScript treats functions as ordinaty variables, if we wanted, we could rewrite out code as the following:
@@ -63,7 +67,6 @@ Now the `dataFunction` can be used as any other function:
 // Just an example, and not part of the final code
 dataFunction('Hello data!'); // This prints Hello data!
 ```
-
 
 ### The anonymous callback function
 
@@ -108,7 +111,6 @@ Writing the results to file
 
 Finally, we want to store the results of our different speedtests in a file, so we can compare it over time. To store this data, we'll use JSON (JavaScript Object Notation).
 
-
 ### A bit about JavaScript objects and JSON
 
 In JavaScript we can create and modify objects by using the following syntax ([other syntaxes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects) exists, but we're not concerned with them now):
@@ -148,7 +150,6 @@ var anObjectFromJson = JSON.parse(json);
 console.log(anObjectFromJson.name); // This works
 
 ```
-
 
 ### Converting the result to JSON and writing it to file
 
@@ -194,7 +195,7 @@ test.on('error', function (err) {
 });
 ```
 
-Now we're ready to write the history-list to a file. First make another file in the `/logger` directory called `log.json`. Open the file and add `[]` (an empty array) and save the file.
+Now we're ready to write the history-list to a file. The file `history.json` is already present in the `/logger` directory. Open the file and add `[]` (an empty array) and save the file.
 
 First we'll require the file system object from node.js, and make a variable containing the filename and directory path, using the node.js constant `__dirname` to enshure that our path is relative to the location of `logger.js`.
 
@@ -202,7 +203,7 @@ First we'll require the file system object from node.js, and make a variable con
 ...
 var fileSystem = require('fs');
 var test = speedtest();
-var fileName = __dirname + '/log.json';
+var fileName = __dirname + '/history.json';
 ...
 ```
 
@@ -210,7 +211,7 @@ Then we'll read the content of the file into the history-list when the program s
 
 ```
 ...
-var fileName = __dirname + '/log.json';
+var fileName = __dirname + '/history.json';
 var history = JSON.parse(fileSystem.readFileSync(fileName));
 ...
 ```
@@ -238,11 +239,11 @@ test.on('data', function (data) {
 After joining all the variable declarations and printing startup-information, the finished file should look something like this:
 
 ```
-var speedtest = require('speedtest-net'),
-    fileSystem = require('fs'),
-    test = speedtest(),
-    fileName = __dirname + '/log.json',
-    history = JSON.parse(fileSystem.readFileSync(fileName));
+var speedtest = require('speedtest-net');
+var fileSystem = require('fs');
+var test = speedtest();
+var fileName = __dirname + '/history.json';
+var history = JSON.parse(fileSystem.readFileSync(fileName));
 
 console.log('Starting speedtest...');
 
@@ -271,4 +272,4 @@ test.on('error', function (err) {
 });
 ```
 
-Now you can test the finished logger. Run it a couple of times, and verify that it updates log.json.
+Now you can test the finished logger. Run it a couple of times, and verify that it updates history.json.
