@@ -2,7 +2,7 @@ _In this part of the tutorial we'll make a simple web-page, displaying a short t
 
 ### Hello HTML
 
-Navigate to the `/client` directory, and make a new file called index.html. Open the file in your favourite text editor, add the following text, and save.
+Navigate to the `/client` directory, and open index.html in your favourite text editor. Add the following text, and save.
 
 ```html
 <!DOCTYPE html>
@@ -44,7 +44,7 @@ where <command> is one of:
 
 npm has a lot of commands, but the most common are `init`, `install`, `uninstall` and `start`. npm stores information about what packages has been installed, and other information about the node project in a file called `package.json`, and you have to run npm-commands in the same directory as the `package.json` file. This is typically located in the root directory of the node project. The command `npm init` can be used to create a new `package.json` file when starting a new project.
 
-We have already created a `package.json` file for this project, but let's use `npm install` to install Express. Navigate to the `/d3-speedtest-tutorial` directory, and execute the following command.
+We have already created a `package.json` file for this project, but let's use `npm install` to install Express. Navigate to the `/every-bit-matters` directory, and execute the following command.
 
 ```
 > npm install express --save
@@ -64,9 +64,9 @@ The option `--save` is used to tell npm that we want to save this to `package.js
 
 ### A static web server
 
-With Express installed, we can move on to making the server program. Create a file called `server.js` in the root project directory `/d3-speedtest-tutorial`. Open the file, add the following code and save the file.
+With Express installed, we can move on to making the server program. Open the `server.js` file in the root project directory `/every-bit-matters`. Add the following code and save the file.
 
-```
+```javascript
 var express = require('express'),
     app = express(),
     port = 3000;
