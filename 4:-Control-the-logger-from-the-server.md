@@ -2,6 +2,7 @@ _In this assignment we'll use our socket-connection to tell the logger to run sp
 
 ![client server](https://googledrive.com/host/0B6N3U2DJsJdJNTNDNTRyLVVPNVE/events.png)
 
+***
 
 ### Setup
 
