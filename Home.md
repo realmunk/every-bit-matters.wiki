@@ -1,1 +1,1 @@
-Welcome to the every-bit-matters wiki!
+This wiki contains step-by-step instructions, intended to guide you through the EveryBitMatters workshop.
