@@ -1,4 +1,4 @@
-_In this part of the turorial we'll make a speedtest logger program. The logger should be able to run a speedtest using the [speedtest-net package](https://github.com/ddsol/speedtest.net).
+_In this part of the turorial we'll make a speedtest logger program. The logger should be able to run a speedtest using the [speedtest-net package](https://github.com/ddsol/speedtest.net)._
 
 ### A simple Hello Logger program
 
