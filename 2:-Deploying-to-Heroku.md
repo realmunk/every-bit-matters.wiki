@@ -67,7 +67,7 @@ Create a "Procfile" in the root of the repo (every-bit-matters). Enter the follo
 
 This code tells Heroku which process to run to start our server.
 
-### Port Number
+### Port Number in 'server.js'
 
 We now need to configure which port Heroku runs our server on. As we need to let Heroku control this, we use the 'process.env' – short for process environment – enabling us to use the variable PORT exposed by Heroku.
 
