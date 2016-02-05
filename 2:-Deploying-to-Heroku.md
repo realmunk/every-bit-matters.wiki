@@ -102,7 +102,7 @@ Now we can push our app into the cloud (push our branch into Heroku's master whi
 
 ```bash
 
-   $ git push heroku ass_1:master
+   $ git push heroku ass_2:master
 
 ```
 
