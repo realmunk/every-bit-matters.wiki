@@ -67,6 +67,7 @@ Now we have to update `server.js` so a `logger:run` event is emitted at regular 
 
 Update `server.js` to include the following:
 
+Server.js:
 ```javascript
 ...
 setInterval(function () {
@@ -79,6 +80,7 @@ app.use('/', express.static('client'));
 
 We also want the logger to send the result of the speedtest back to the server, so let's emit a `server:results` event when the speedtest is done, and pass the results and history along with it.
 
+Logger.js:
 
 ```javascript
 ...
@@ -242,4 +244,6 @@ socket.on('client:display', function (data) {
 });
 ```
 
-Test out the application by starting the server and logger, and then opening the client.
+TODO: Update how to verify.
+
+Open the terminal to start the server and logger, and then opening the client.
