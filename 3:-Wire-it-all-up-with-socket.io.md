@@ -92,7 +92,7 @@ With the server updated, we can start to connect the client and the logger. In t
 
 ### Connecting the client
 
-We'll start by updating the client. Open `client.js`, and update the content with the following:
+We'll start by updating the client. Open `index.html`, and update the content with the following:
 
 ```html
 <!DOCTYPE html>
