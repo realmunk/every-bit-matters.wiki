@@ -247,3 +247,6 @@ socket.on('client:display', function (data) {
 TODO: Update how to verify.
 
 Open the terminal to start the server and logger, and then opening the client.
+
+
+__Next assignment: [Configure the server from the heroku admin panel](https://github.com/krsjan/every-bit-matters/wiki/5:-Configure-the-server-from-the-heroku-admin-panel)__

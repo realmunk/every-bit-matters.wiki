@@ -107,3 +107,6 @@ Now we can push our app into the cloud (push our branch into Heroku's master whi
 ```
 
 Voila. Now you can visit your app on: http://[your-crazy-url].herokuapp.com
+
+
+__Next assignment: [Wire it all up with socket.io](https://github.com/krsjan/every-bit-matters/wiki/3:-Wire-it-all-up-with-socket.io)__
