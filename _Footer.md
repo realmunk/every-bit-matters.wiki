@@ -1,1 +1,0 @@
-__First assignment: [Hello-Client-and-Server](https://github.com/krsjan/every-bit-matters/wiki/0:-Hello-Client-and-Server)__
