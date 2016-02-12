@@ -138,3 +138,6 @@ Now you can use the command `npm start` to start the server.
 > npm start
 Server running on http://localhost:3000/
 ```
+
+
+__Next assignment: [Creating a Logger](https://github.com/krsjan/every-bit-matters/wiki/1:-Creating-a-Logger)__
