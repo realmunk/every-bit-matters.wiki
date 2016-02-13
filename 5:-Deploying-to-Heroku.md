@@ -109,4 +109,12 @@ Now we can push our app into the cloud (push our branch into Heroku's master whi
 Voila. Now you can visit your app on: http://[your-crazy-url].herokuapp.com
 
 
-__Next assignment: [Wire it all up with socket.io](https://github.com/krsjan/every-bit-matters/wiki/3:-Wire-it-all-up-with-socket.io)__
+#### Configure the server from the heroku admin panel
+
+_This page is yet not finished_
+
+Set interval from process.env.TIME_INTERVAL
+
+Configure heroku with TIME_INTERVAL
+
+In logger.js get server url from process.argv[2]

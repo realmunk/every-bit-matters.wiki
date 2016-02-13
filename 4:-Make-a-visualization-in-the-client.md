@@ -8,3 +8,6 @@ Topics introduced:
 * D3
 * heroku deployment
 * process.env variables
+
+
+__Next assignment: [Deploying to Heroku](https://github.com/krsjan/every-bit-matters/wiki/5:-Deploying-to-Heroku)__

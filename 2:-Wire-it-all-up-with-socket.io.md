@@ -210,4 +210,4 @@ Starting speedtest...
 And finally open the web-page in the browser. Verify that our messages is printed in all terminals, and the console in the browser.
 
 
-__Next assignment: [Control the logger from the server](https://github.com/krsjan/every-bit-matters/wiki/4:-Control-the-logger-from-the-server)__
+__Next assignment: [Control the logger from the server](https://github.com/krsjan/every-bit-matters/wiki/3:-Control-the-logger-from-the-server)__

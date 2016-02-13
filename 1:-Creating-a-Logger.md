@@ -288,4 +288,4 @@ test.on('error', function (err) {
 Now you can test the finished logger. Run it a couple of times, and verify that it updates history.json.
 
 
-__Next assignment: [Deploying to Heroku](https://github.com/krsjan/every-bit-matters/wiki/2:-Deploying-to-Heroku)__
+__Next assignment: [Wire it all up with socket.io](https://github.com/krsjan/every-bit-matters/wiki/2:-Wire-it-all-up-with-socket.io)__
