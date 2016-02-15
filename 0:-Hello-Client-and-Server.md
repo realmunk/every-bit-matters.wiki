@@ -6,7 +6,15 @@ You are ready to begin if you have installed the [necessary software](https://gi
 
 ### Setup
 
-Navigate to the 'every-bit-matters' folder. Type:
+Make sure you're in the terminal, and navigate to the 'every-bit-matters' folder:
+
+```bash
+
+    $ cd every-bit-matters
+
+```
+
+Now we can start by checking out the first stage of the workshop: stage-0. Run the following command:
 
 ```bash
 
@@ -14,7 +22,7 @@ Navigate to the 'every-bit-matters' folder. Type:
 
 ```
 
-Nice. You have now checked out the code required to start. Let's begin.
+Nice. You have now checked out the code required to start.
 
 ### Hello HTML
 
