@@ -50,7 +50,7 @@ Now you can open the file in your favourite web-browser. This can be done by rig
 
 When the file is opened you should see something like this:
 
-![client server](blob:https%3A//drive.google.com/047c8976-331f-4676-b474-137fd6f6cdc6)
+![client server](http://s13.postimg.org/6r9eomfif/Screen_Shot_2016_02_15_at_18_12_59.png)
 
 Opening files in the browser directly from a directory are ok in certain situations. But for serving files on the internet and accessing shared resources, it is not a good solution. 
 
