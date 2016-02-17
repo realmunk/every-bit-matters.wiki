@@ -170,7 +170,7 @@ socket.on('client:display', function (results) {
 
 Now we can insert the new elements we have created into the `<tbody>`:
 
-
+```
 socket.on('client:display', function (results) {
 
   var tbody = document.getElementsByTagName('tbody')[0];
@@ -202,7 +202,7 @@ socket.on('client:display', function (results) {
   });
 
 });
-
+```
 Great job! You are now finished.
 
 __Next assignment: [Deploying to Heroku](https://github.com/krsjan/every-bit-matters/wiki/5:-Deploying-to-Heroku)__
