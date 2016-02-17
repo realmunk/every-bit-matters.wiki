@@ -36,6 +36,7 @@ To enable the server to use socket.io, we have to update our express server to e
 
 We start by requiring http from node, and wire it to our express server. Then we require socket.io, and pass it the reference to http.
 
+**server.js**
 ```javascript
 var express = require('express');
 var app = express();
@@ -46,12 +47,14 @@ var io = require('socket.io')(http);
 
 We also have to use `http.listen()`, instead of `app.listen()`.
 
+**server.js**
 ```javascript
 http.listen(...);
 ```
 
 Finally we add a connection-handler to the `connect` event. The `connect` event is fired when a client connects to our server, and we add a callback function that prints a message to the console when this happens.
 
+**server.js**
 ```javascript
 ...
 var port = process.env.PORT || 3000;
@@ -64,8 +67,9 @@ app.use('/', express.static('client'));
 ...
 ```
 
-Our updated server should look somethin like this:
+Our updated server should look something like this:
 
+**server.js**
 ```javascript
 var express = require('express');
 var app = express();
@@ -85,15 +89,16 @@ http.listen(port, function () {
 ```
 
 
-Connection the client and the logger to the server
+Connecting the client, logger and the server
 --------------------------------------------------
 
-With the server updated, we can start to connect the client and the logger. In the eyes of socket.io, both the client and the logger is a client-application, and will contain similare code.
+When the server is updated, we can connect the client, and the logger. Socket.io treats all connections as if they are clients. Therefore, we can write similar code for both the logger and client.
 
 ### Connecting the client
 
 We'll start by updating the client. Open `index.html`, and update the content with the following:
 
+**client/index.html**
 ```html
 <!DOCTYPE html>
 <html>
@@ -115,6 +120,7 @@ This will include the socket.io web-client, and our own `client.js` script, that
 
 Then we'll add the following connection code to `client.js`.
 
+**client/client.js**
 ```javascript
 var socket = io();
 
@@ -127,8 +133,9 @@ This time we can create a new socket directly, no fancy configuration with expre
 
 ### Connecting the logger
 
-The only thing we have left now, is to connect the logger. This i s done almost exactly the same way as for the client.
+The only thing we have left now, is to connect the logger. This is done almost exactly the same way as for the client.
 
+**logger/logger.js**
 ```javascript
 ...
 var history = JSON.parse(fileSystem.readFileSync(fileName));
@@ -146,6 +153,7 @@ The only difference is that this time we have to spesify the server URL. The rea
 
 The updated `logger.js` should look something like this:
 
+**logger/logger.js**
 ```javascript
 var speedtest = require('speedtest-net');
 var fileSystem = require('fs');
@@ -185,12 +193,11 @@ test.on('error', function (err) {
 });
 ```
 
-### Tying it all out
+### Validating
 
-To try the connection out, we have to start both the server and the logger, and open our web-page at [http://localhost:3000/](http://localhost:3000/). Then open two terminals and have the browser ready.
+To validate the connection, we need to initiate both the server and the logger, and navigate to the web-app at [http://localhost:3000/](http://localhost:3000/). For this to be done, we run two terminals at the same time.
 
-In one terminal run:
-
+**Terminal 1. Run:**
 ```
 npm start
 
@@ -200,8 +207,7 @@ npm start
 Server running on http://localhost:3000/
 ```
 
-And in the other terminal run:
-
+**Terminal 2. Run:**
 ```
 > node logger/logger.js
 Starting speedtest...

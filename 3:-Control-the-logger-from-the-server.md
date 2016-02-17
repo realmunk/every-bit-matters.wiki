@@ -248,8 +248,7 @@ socket.on('client:display', function (data) {
 
 As we did in stage 2, start both the server and the logger, and open our web-page at [http://localhost:3000/](http://localhost:3000/). Then open two terminals and have the browser ready.
 
-In one terminal run:
-
+**Terminal 1. Run:**
 ```
 npm start
 
@@ -259,8 +258,7 @@ npm start
 Server running on http://localhost:3000/
 ```
 
-And in the other terminal run:
-
+**Terminal 2. Run:**
 ```
 > node logger/logger.js
 Starting speedtest...
