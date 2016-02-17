@@ -170,7 +170,7 @@ socket.on('client:display', function (results) {
 
 Now we can insert the new elements we have created into the `<tbody>`:
 
-```
+```javascript
 socket.on('client:display', function (results) {
 
   var tbody = document.getElementsByTagName('tbody')[0];
