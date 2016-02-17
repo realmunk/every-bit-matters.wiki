@@ -19,7 +19,7 @@ Nice. You have now checked out the code required to start. Let's begin.
 
 Move to the `/logger` directory and find `logger.js`. Open the file in your favourite editor and enter and save the following:
 
-logger/logger.js
+> logger/logger.js
 ```javascript
 console.log('Hello Logger!');
 ```
@@ -43,7 +43,7 @@ Now that we know that the logger program is up and running, let's install the sp
 
 Then clear out the logger.js file, and start by requiring the speedtest-net package, and start a new test by running `node logger/logger.js`.
 
-logger/logger.js
+> logger/logger.js
 ```
 var speedtest = require('speedtest-net');
 var test = speedtest();
@@ -51,7 +51,7 @@ var test = speedtest();
 
 Calling `speedtest()` will return a new speedtest object, and run the test automatically. When the test runs, it will fire predetermined events at spesific intervals in the test. Many [events are available](https://github.com/ddsol/speedtest.net#events), but for our purpose we'll use just 'data' and 'error'. We can "hook on" to these events by using the `test.on(...)` method. Let's expand our program with the following code:
 
-logger/logger.js
+> logger/logger.js
 ```
 test.on('data', function (data) {
     console.log(data);
@@ -172,7 +172,7 @@ console.log(anObjectFromJson.name); // This works
 
 Let's return to the logger.js file, it should look like this by now:
 
-logger/logger.js
+> logger/logger.js
 ```
 var speedtest = require('speedtest-net');
 var test = speedtest();
@@ -190,7 +190,7 @@ console.log('This is printed first!');
 
 We'll start by adding a list to hold our speedtest history, and then we'll make an object containing just the information we are interested in, push this to the history-list, and then parse the history-list to JSON.
 
-logger/logger.js
+> logger/logger.js
 ```
 var speedtest = require('speedtest-net');
 var test = speedtest();
@@ -218,7 +218,7 @@ Now we're ready to write the history-list to a file. The file `history.json` is 
 
 First we'll require the file system object from node.js, and make a variable containing the filename and directory path, using the node.js constant `__dirname` to ensure that our path is relative to the location of `logger.js`.
 
-logger/logger.js
+> logger/logger.js
 ```
 ...
 var fileSystem = require('fs');
@@ -229,7 +229,7 @@ var fileName = __dirname + '/history.json';
 
 Then we'll read the content of the file into the history-list when the program starts, instead of using an empty list every time.
 
-logger/logger.js
+> logger/logger.js
 ```
 ...
 var fileName = __dirname + '/history.json';
@@ -239,7 +239,7 @@ var history = JSON.parse(fileSystem.readFileSync(fileName));
 
 Finally we'll write the updated results to the file when the speedtest is finished. Note how we again use an anonymous callback function to inform us that the file-writing operation is done, and if there were any errors.
 
-logger/logger.js
+> logger/logger.js
 ```
 ...
 test.on('data', function (data) {
@@ -260,7 +260,7 @@ test.on('data', function (data) {
 
 After joining all the variable declarations and printing startup-information, the finished file should look something like this:
 
-logger/logger.js
+> logger/logger.js
 ```
 var speedtest = require('speedtest-net');
 var fileSystem = require('fs');
