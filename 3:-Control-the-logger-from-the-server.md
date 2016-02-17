@@ -250,9 +250,6 @@ As we did in stage 2, start both the server and the logger, and open our web-pag
 
 **Terminal 1. Run:**
 ```
-npm start
-
-> every-bit-matters@1.0.0 start /home/teodoran/depot/every-bit-matters
 > node server.js
 
 Server running on http://localhost:3000/
