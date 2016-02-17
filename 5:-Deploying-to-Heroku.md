@@ -111,10 +111,8 @@ Voila. Now you can visit your app on: http://[your-crazy-url].herokuapp.com
 
 #### Configure the server from the heroku admin panel
 
-_This page is yet not finished_
+We could also control the logging interval from the heroku admin panel. This will be demonstrated in the workshop, and implementation is left as a exercise to for the reader. Have a look at [this guide](https://devcenter.heroku.com/articles/getting-started-with-nodejs#define-config-vars) to get started.
 
-Set interval from process.env.TIME_INTERVAL
+In addition, the logger has to be configured with the URL to your heroku application. This can be done by updating logger.js, but could you get this value in any other way?
 
-Configure heroku with TIME_INTERVAL
-
-In logger.js get server url from process.argv[2]
+If you get stuck, just run `git checkout -f finished` to get a finished version.
