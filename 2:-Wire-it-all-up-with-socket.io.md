@@ -149,7 +149,7 @@ console.log('Starting speedtest...');
 ...
 ```
 
-The only difference is that this time we have to spesify the server URL. The reason for this, is that when running on the client, socket.io could determine that the it should connect to the same server as the server that server `client.js`.
+The client had the luxury of running on the same server as the socket.io server, and used it's standard connecting scheme. As the logger has no affiliation with the server, we need to specify the socket.io server URL.
 
 The updated `logger.js` should look something like this:
 
