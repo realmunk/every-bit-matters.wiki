@@ -64,7 +64,7 @@ test.on('error', function (err) {
 console.log('This is printed first!');
 ```
 
-### A bit about anonymous function
+### Anonymous functions in JavaScript
 
 The `.on(...)` method takes two parameters, the name of the event we want to "hook on" to, and an anonymous function (a function without a name), specifying what should happen when the event is fired. We can do this, since JavaScript treats functions as ordinary variables, if we wanted, we could rewrite our code as the following:
 
