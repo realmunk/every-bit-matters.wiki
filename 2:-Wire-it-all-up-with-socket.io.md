@@ -89,10 +89,10 @@ http.listen(port, function () {
 ```
 
 
-Connection the client and the logger to the server
+Connecting the client, logger and the server
 --------------------------------------------------
 
-With the server updated, we can start to connect the client and the logger. In the eyes of socket.io, both the client and the logger is a client-application, and will contain similar code.
+When the server is updated, we can connect the client, and the logger. Socket.io treats all connections as if they are clients. Therefore, we can write similar code for both the logger and client.
 
 ### Connecting the client
 
@@ -133,7 +133,7 @@ This time we can create a new socket directly, no fancy configuration with expre
 
 ### Connecting the logger
 
-The only thing we have left now, is to connect the logger. This i s done almost exactly the same way as for the client.
+The only thing we have left now, is to connect the logger. This is done almost exactly the same way as for the client.
 
 **logger/logger.js**
 ```javascript
