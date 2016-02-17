@@ -92,7 +92,7 @@ http.listen(port, function () {
 Connection the client and the logger to the server
 --------------------------------------------------
 
-With the server updated, we can start to connect the client and the logger. In the eyes of socket.io, both the client and the logger is a client-application, and will contain similare code.
+With the server updated, we can start to connect the client and the logger. In the eyes of socket.io, both the client and the logger is a client-application, and will contain similar code.
 
 ### Connecting the client
 
