@@ -1,4 +1,4 @@
-_In this assignment we'll use our socket-connection to tell the logger to run speedtests at regular intervals, and sendt the results back to the server, who'll pass it along to the client. In addition the server will ask the logger for the speedtest history when a new client connects, and pass this history along to the client. the image under illustrates how the client, server and logger events will be sent between the applications_
+_In this assignment we'll use our socket-connection to tell the logger to run speedtests at regular intervals, and send the results back to the server, who'll pass it along to the client. In addition the server will ask the logger for the speedtest history when a new client connects, and pass this history along to the client. The image below illustrates how the client, server and logger events will be sent between the applications_
 
 ![client server](https://googledrive.com/host/0B6N3U2DJsJdJNTNDNTRyLVVPNVE/events.png)
 
@@ -31,7 +31,7 @@ var history = JSON.parse(fileSystem.readFileSync(fileName));
 var socket = require('socket.io-client')('http://localhost:3000/');
 
 socket.on('connect', function () {
-    console.log('Logger is connected');
+    console.log('Logger is connected'); // Or 'Looksies! We got ourselves a user!'
 });
 
 socket.on('logger:run', function () {
@@ -67,7 +67,6 @@ Now we have to update `server.js` so a `logger:run` event is emitted at regular 
 
 Update `server.js` to include the following:
 
-Server.js:
 ```javascript
 ...
 setInterval(function () {
@@ -80,8 +79,7 @@ app.use('/', express.static('client'));
 
 We also want the logger to send the result of the speedtest back to the server, so let's emit a `server:results` event when the speedtest is done, and pass the results and history along with it.
 
-Logger.js:
-
+In logger.js:
 ```javascript
 ...
         history.push(result);
@@ -93,6 +91,7 @@ Logger.js:
 
 Now we need to handle the `server:results` event on the server. Extend the 'connect' callback function to include a handler for `server:results`, and emit a new `client:display` event that the client can use to receive the data and display them.
 
+In server.js:
 ```javascript
 io.on('connect', function (socket) {
     console.log("Someone connected.");
@@ -107,6 +106,7 @@ io.on('connect', function (socket) {
 
 Now we just need to update `client.js` to handle 'client:display' and print the results to the console.
 
+In client.js:
 ```javascript
 var socket = io();
 
@@ -126,6 +126,7 @@ It's tedious to wait until the next speedtest is finished, before data is shown 
 
 To do this, we have to add an additional `logger:history` handler to `logger.js`.
 
+In logger.js:
 ```javascript
 ...
 socket.on('logger:history', function () {
@@ -138,6 +139,7 @@ We'll reuse the `server:results` event, in order to pass the data to the server 
 
 In addition, we'll have to extend the 'connect' callback function in `server.js` to emit `logger:history`.
 
+In server.js:
 ```javascript
 ...
 io.on('connect', function (socket) {
@@ -244,9 +246,26 @@ socket.on('client:display', function (data) {
 });
 ```
 
-TODO: Update how to verify.
+As we did in stage 2, start both the server and the logger, and open our web-page at [http://localhost:3000/](http://localhost:3000/). Then open two terminals and have the browser ready.
 
-Open the terminal to start the server and logger, and then opening the client.
+In one terminal run:
 
+```
+npm start
+
+> every-bit-matters@1.0.0 start /home/teodoran/depot/every-bit-matters
+> node server.js
+
+Server running on http://localhost:3000/
+```
+
+And in the other terminal run:
+
+```
+> node logger/logger.js
+Starting speedtest...
+```
+
+And finally open the web-page in the browser. Verify that the history is printed to the console in the browser, and that the server runs new speedtests. When the speedtest is done, check that the new resusts is printed in the browser.
 
 __Next assignment: [Make-a-visualization-in-the-client](https://github.com/krsjan/every-bit-matters/wiki/4:-Make-a-visualization-in-the-client)__

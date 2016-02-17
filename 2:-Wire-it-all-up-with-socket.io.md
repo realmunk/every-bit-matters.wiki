@@ -187,7 +187,7 @@ test.on('error', function (err) {
 
 ### Tying it all out
 
-To try the connection out, we have to start both the server and the logger, and open our web-page at [http://localhost:3000/](http://localhost:3000/). So open two terminals and have the browser ready.
+To try the connection out, we have to start both the server and the logger, and open our web-page at [http://localhost:3000/](http://localhost:3000/). Then open two terminals and have the browser ready.
 
 In one terminal run:
 
