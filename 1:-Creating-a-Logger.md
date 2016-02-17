@@ -214,7 +214,7 @@ test.on('error', function (err) {
 });
 ```
 
-Now we're ready to write the history-list to a file. The file `history.json` is already present in the `/logger` directory. To minimize the trouble, add an `[]` (an empty array) to the file. 
+Now we're ready to write the history-list to a file. The file `history.json` is already present in the `/logger` directory. To get started, add an `[]` (an empty array) to the file. This could certainly be handled by the logger, but we consider it an unnecessary exercise for this workshop.  
 
 First we'll require the file system object from node.js, and make a variable containing the filename and directory path, using the node.js constant `__dirname` to ensure that our path is relative to the location of `logger.js`.
 
