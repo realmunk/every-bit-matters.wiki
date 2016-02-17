@@ -10,7 +10,7 @@ Navigate to the 'every-bit-matters' folder. Type:
 
 ```bash
 
-    $ git checkout -f ass_4
+    $ git checkout -f stage-3
 
 ```
 

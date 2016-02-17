@@ -9,7 +9,7 @@ Navigate to the 'every-bit-matters' folder. Type:
 
 ```bash
 
-    $ git checkout -f ass_1
+    $ git checkout -f stage-1
 
 ```
 
@@ -40,7 +40,7 @@ Now that we know that the logger program is up and running, let's install the sp
 > npm install speedtest-net --save
 ```
 
-Then clear out the logger.js file, and start by requireing the speedtest-net package, and start a new test.
+Then clear out the logger.js file, and start by requiring the speedtest-net package, and start a new test by running `node logger/logger.js`.
 
 ```
 var speedtest = require('speedtest-net');
@@ -63,7 +63,7 @@ console.log('This is printed first!');
 
 ### A bit about anonymous function
 
-The `.on(...)` method takes two parameters, the name of the event we want to "hook on" to, and an anonymous function (a function without a name), specifying what should happen when the event is fired. We can do this, since JavaScript treats functions as ordinaty variables, if we wanted, we could rewrite out code as the following:
+The `.on(...)` method takes two parameters, the name of the event we want to "hook on" to, and an anonymous function (a function without a name), specifying what should happen when the event is fired. We can do this, since JavaScript treats functions as ordinaty variables, if we wanted, we could rewrite our code as the following:
 
 ```
 // Just an example, and not part of the final code
@@ -83,10 +83,10 @@ dataFunction('Hello data!'); // This prints Hello data!
 
 ### The anonymous callback function
 
-Back to the logger program. Try and run it with `node logger.js` (you have to wait a bit, since the speedtest takes some time).
+Back to the logger program. Try and run it with `node logger/logger.js` (you have to wait a bit, since the speedtest takes some time).
 
 ```
-> node logger.js
+> node logger/logger.js
 This is printed first!
 { speeds: 
    { download: 30.111,
@@ -166,7 +166,7 @@ console.log(anObjectFromJson.name); // This works
 
 ### Converting the result to JSON and writing it to file
 
-Let's return to the logger.js file, it should look loke this by now:
+Let's return to the logger.js file, it should look like this by now:
 
 ```
 var speedtest = require('speedtest-net');
@@ -210,7 +210,7 @@ test.on('error', function (err) {
 
 Now we're ready to write the history-list to a file. The file `history.json` is already present in the `/logger` directory. Open the file and add `[]` (an empty array) and save the file.
 
-First we'll require the file system object from node.js, and make a variable containing the filename and directory path, using the node.js constant `__dirname` to enshure that our path is relative to the location of `logger.js`.
+First we'll require the file system object from node.js, and make a variable containing the filename and directory path, using the node.js constant `__dirname` to ensure that our path is relative to the location of `logger.js`.
 
 ```
 ...
@@ -220,7 +220,7 @@ var fileName = __dirname + '/history.json';
 ...
 ```
 
-Then we'll read the content of the file into the history-list when the program starts, instead of using a empthy list every time.
+Then we'll read the content of the file into the history-list when the program starts, instead of using an empthy list every time.
 
 ```
 ...

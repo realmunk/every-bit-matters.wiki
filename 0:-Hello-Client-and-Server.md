@@ -18,7 +18,7 @@ Now we can start by checking out the first stage of the workshop: stage-0. Run t
 
 ```bash
 
-    $ git checkout -f ass_0 
+    $ git checkout -f stage-0 
 
 ```
 
@@ -128,7 +128,7 @@ Server running on http://localhost:3000/
 
 ### Adding a start command to package.json
 
-We can use npm to keep track of the command needed to start our server. This is a useful convention, as it allows us and other people to start the server by just running the command `npm start`. To do this, open `package.json` and add `"start": "node server.js",` to the scripts-section.
+We can use npm to keep track of the command needed to start our server. This is a useful convention, as it allows us and other people to start the server by just running the command `npm start`. To do this, open `package.json` and add `"start": "node server.js",` to the scripts-section, if it is not already present.
 
 ```
 ...
