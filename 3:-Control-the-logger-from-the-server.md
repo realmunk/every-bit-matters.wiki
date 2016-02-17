@@ -22,6 +22,7 @@ Let's start by making our logger run speedtests when it receives a logger:run ev
 
 This should make `logger.js` look something like this:
 
+**logger/logger.js**
 ```javascript
 var speedtest = require('speedtest-net');
 var fileSystem = require('fs');
@@ -67,6 +68,7 @@ Now we have to update `server.js` so a `logger:run` event is emitted at regular 
 
 Update `server.js` to include the following:
 
+**server.js**
 ```javascript
 ...
 setInterval(function () {
@@ -79,7 +81,7 @@ app.use('/', express.static('client'));
 
 We also want the logger to send the result of the speedtest back to the server, so let's emit a `server:results` event when the speedtest is done, and pass the results and history along with it.
 
-In logger.js:
+**logger/logger.js**:
 ```javascript
 ...
         history.push(result);
@@ -91,7 +93,7 @@ In logger.js:
 
 Now we need to handle the `server:results` event on the server. Extend the 'connect' callback function to include a handler for `server:results`, and emit a new `client:display` event that the client can use to receive the data and display them.
 
-In server.js:
+**server.js**
 ```javascript
 io.on('connect', function (socket) {
     console.log("Someone connected.");
@@ -106,7 +108,7 @@ io.on('connect', function (socket) {
 
 Now we just need to update `client.js` to handle 'client:display' and print the results to the console.
 
-In client.js:
+**client/client.js:**
 ```javascript
 var socket = io();
 
@@ -126,7 +128,7 @@ It's tedious to wait until the next speedtest is finished, before data is shown 
 
 To do this, we have to add an additional `logger:history` handler to `logger.js`.
 
-In logger.js:
+**logger/logger.js:**
 ```javascript
 ...
 socket.on('logger:history', function () {
@@ -139,7 +141,7 @@ We'll reuse the `server:results` event, in order to pass the data to the server 
 
 In addition, we'll have to extend the 'connect' callback function in `server.js` to emit `logger:history`.
 
-In server.js:
+**server/server.js:**
 ```javascript
 ...
 io.on('connect', function (socket) {
@@ -154,6 +156,7 @@ Testing it all out
 
 You should now have a `server.js` file looking something like this...
 
+**server/server.js:**
 ```javascript
 var express = require('express');
 var app = express();
@@ -184,6 +187,7 @@ http.listen(port, function () {
 
 ...a `logger.js` file looking something like this...
 
+**logger/logger.js:**
 ```javascript
 var speedtest = require('speedtest-net');
 var fileSystem = require('fs');
@@ -234,6 +238,7 @@ socket.on('logger:run', function () {
 
 ...and a `client.js` file looking something like this.
 
+**client/client.js:**
 ```javascript
 var socket = io();
 
