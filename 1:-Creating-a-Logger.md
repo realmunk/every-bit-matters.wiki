@@ -66,22 +66,22 @@ console.log('This is printed first!');
 
 ### Anonymous functions in JavaScript
 
-The `.on(...)` method takes two parameters, the name of the event we want to "hook on" to, and an anonymous function (a function without a name), specifying what should happen when the event is fired. We can do this, since JavaScript treats functions as ordinary variables, if we wanted, we could rewrite our code as the following:
+The `.on(...)` method takes two parameters, the name of the event we want to "hook on" to, and an anonymous function (a function without a name), specifying what should happen when the event is fired. We can do this, since JavaScript treats functions as ordinary variables:
 
 ```
 // Just an example, and not part of the final code
-var dataEventName = 'data';
 var dataFunction = function (data) {
     console.log(data);
 };
-test.on(dataEventName, dataFunction);
+
+dataFunction('Hello data!'); // This prints Hello data!
 ```
 
-Now the `dataFunction` can be used as any other function:
+The `dataFunction` can be used as any other function. If we want we can rewrite our code to the following:
 
 ```
 // Just an example, and not part of the final code
-dataFunction('Hello data!'); // This prints Hello data!
+test.on('data', dataFunction);
 ```
 
 ### The anonymous callback function
