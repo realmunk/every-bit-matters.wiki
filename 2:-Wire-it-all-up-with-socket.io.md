@@ -199,9 +199,6 @@ To validate the connection, we need to initiate both the server and the logger, 
 
 **Terminal 1. Run:**
 ```
-npm start
-
-> every-bit-matters@1.0.0 start /home/teodoran/depot/every-bit-matters
 > node server.js
 
 Server running on http://localhost:3000/
